@@ -1,0 +1,257 @@
+/* Clinical Light Theme — Impeccable Operate Mode */
+
+:root {
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --border-subtle: #E2E8F0;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --accent-primary: #0F766E;
+  --accent-secondary: #0284C7;
+  --alert-warning: #D97706;
+  --alert-danger: #DC2626;
+}
+
+/* Global canvas and typography */
+.stApp {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.block-container {
+  padding-top: 3.25rem;
+  padding-bottom: 2.5rem;
+  max-width: 1400px;
+}
+
+/* Hide built-in Streamlit heading anchor icons */
+[data-testid="stHeaderActionElements"],
+.stMarkdown a.header-anchor,
+[data-testid="stMarkdownContainer"] h1 a,
+[data-testid="stMarkdownContainer"] h2 a,
+[data-testid="stMarkdownContainer"] h3 a {
+  display: none !important;
+}
+
+/* Numeric alignment */
+.tabular-nums,
+[data-testid="stMetricValue"],
+[data-testid="stMetricDelta"],
+[data-testid="stDataFrame"] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Sidebar styling */
+[data-testid="stSidebar"] {
+  background-color: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+}
+
+[data-testid="stSidebar"] .block-container {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+  gap: 0.6rem;
+}
+
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Top header bar */
+.clinical-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.clinical-header h1 {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.clinical-subtitle {
+  margin: 0.3rem 0 0 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.header-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.clinical-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.clinical-badge--accent {
+  border-color: #99F6E4;
+  background-color: #F0FDFA;
+  color: #115E59;
+}
+
+/* KPI metric cards (single-layer flat surface, no nested cards) */
+.kpi-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  height: 100%;
+}
+
+.kpi-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.kpi-value {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.kpi-sub {
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-sub--positive {
+  color: #0F766E;
+  font-weight: 600;
+}
+
+.kpi-sub--warning {
+  color: #B45309;
+  font-weight: 600;
+}
+
+/* Clean tab navigation */
+.stTabs [data-baseweb="tab-list"] {
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: transparent;
+}
+
+.stTabs [data-baseweb="tab"] {
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 2px solid transparent;
+  background-color: transparent;
+}
+
+.stTabs [aria-selected="true"] {
+  color: var(--accent-primary) !important;
+  border-bottom-color: var(--accent-primary) !important;
+}
+
+/* Section headings inside tabs */
+.section-heading {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0.5rem 0 0.25rem 0;
+}
+
+.section-caption {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin: 0 0 0.9rem 0;
+}
+
+/* Insight callout box */
+.insight-callout {
+  background-color: #F0FDFA;
+  border: 1px solid #99F6E4;
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.insight-callout h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.insight-callout ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.insight-callout li {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin-bottom: 0.3rem;
+}
+
+/* Ethics disclosure banner / footer */
+.ethics-footer {
+  margin-top: 2rem;
+  padding: 0.9rem 1.1rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.ethics-footer strong {
+  color: var(--text-primary);
+}
+
+/* Sidebar filter summary box */
+.filter-summary {
+  background-color: #F0FDFA;
+  border: 1px solid #CCFBF1;
+  border-radius: 6px;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.82rem;
+  color: #115E59;
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.5rem;
+}

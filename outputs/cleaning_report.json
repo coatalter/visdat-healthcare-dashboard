@@ -1,0 +1,204 @@
+{
+  "raw_rows": 55500,
+  "cleaned_rows": 54966,
+  "duplicates_raw": 534,
+  "duplicates_after_normalization": 534,
+  "duplicates_removed": 534,
+  "missing_values_per_col": {
+    "before": {
+      "Name": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Age": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Gender": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Blood Type": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Medical Condition": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Date of Admission": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Doctor": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Hospital": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Insurance Provider": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Billing Amount": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Room Number": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Admission Type": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Discharge Date": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Medication": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Test Results": {
+        "count": 0,
+        "pct": 0.0
+      }
+    },
+    "after": {
+      "Name": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Age": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Gender": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Blood Type": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Medical Condition": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Date of Admission": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Doctor": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Hospital": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Insurance Provider": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Billing Amount": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Room Number": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Admission Type": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Discharge Date": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Medication": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "Test Results": {
+        "count": 0,
+        "pct": 0.0
+      }
+    },
+    "total_missing_before": 0,
+    "total_missing_after": 0
+  },
+  "raw_negative_billing_count": 108,
+  "negative_billing_count": 106,
+  "negative_billing_pct": 0.193,
+  "iqr_outlier_count": 0,
+  "iqr_stats": {
+    "q1": 13299.75,
+    "median": 25593.87,
+    "q3": 37847.07,
+    "iqr": 24547.32,
+    "lower_bound": -23521.23,
+    "upper_bound": 74668.04
+  },
+  "invalid_date_count": 0,
+  "invalid_age_count": 0,
+  "date_range_min": "2019-05-08",
+  "date_range_max": "2024-05-07",
+  "summary_stats": {
+    "age_min": 13,
+    "age_max": 89,
+    "age_mean": 51.54,
+    "los_min": 1,
+    "los_max": 30,
+    "los_mean": 15.5,
+    "billing_non_neg_rows": 54860,
+    "billing_min_all": -2008.49,
+    "billing_max_all": 52764.28,
+    "billing_mean_non_neg": 25594.63,
+    "billing_median_non_neg": 25593.87,
+    "billing_std_non_neg": 14175.87,
+    "billing_total_non_neg": 1404121601.31
+  },
+  "cleaning_steps": [
+    {
+      "step": "1. Validasi Skema & Missing Value",
+      "before": "55,500 baris, 0 missing value",
+      "after": "15 kolom tervalidasi, 0 missing value",
+      "action": "Memastikan kelengkapan 15 kolom wajib serta pengecekan nilai kosong."
+    },
+    {
+      "step": "2. Penghapusan Baris Duplikat",
+      "before": "55,500 baris (534 duplikat eksak)",
+      "after": "54,966 baris unik",
+      "action": "Menghapus 534 baris duplikat eksak menggunakan drop_duplicates()."
+    },
+    {
+      "step": "3. Normalisasi Teks & Kapitalisasi",
+      "before": "Kapitalisasi acak pada Name (mis. Bobby JacksOn) & spasi berlebih",
+      "after": "Seluruh teks di-trim & distandarisasi (Name -> Title Case)",
+      "action": "Menerapkan .str.strip() dan .str.title() serta kanonisasi kategori."
+    },
+    {
+      "step": "4. Validasi Tanggal & Durasi Rawat",
+      "before": "Kolom tanggal bertipe string/object",
+      "after": "datetime64[ns], rentang 2019-05-08 s.d. 2024-05-07, 0 tanggal invalid",
+      "action": "Konversi ke datetime, hitung Length of Stay (1–30 hari), validasi Discharge >= Admission."
+    },
+    {
+      "step": "5. Penanganan Billing Negatif & Outlier IQR",
+      "before": "108 baris Billing < 0 pada data mentah",
+      "after": "106 baris Billing < 0 ditandai (excluded default), 0 outlier IQR",
+      "action": "Flag is_negative_billing (dikecualikan default dari metrik biaya utama) & flag IQR 1.5x."
+    },
+    {
+      "step": "6. Feature Engineering & Anonimisasi",
+      "before": "15 kolom dasar tanpa fitur turunan",
+      "after": "Ditambahkan Length of Stay, Billing per Day, Year/Month/Quarter, Age Group, Patient ID",
+      "action": "Membentuk fitur temporal, rasio biaya harian, kelompok usia terurut, dan ID anonim."
+    }
+  ]
+}

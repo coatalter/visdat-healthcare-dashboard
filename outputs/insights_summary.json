@@ -1,0 +1,321 @@
+{
+  "dataset_scope": {
+    "cleaned_rows": 54966,
+    "non_negative_billing_rows": 54860,
+    "negative_billing_rows_excluded_from_cost": 106,
+    "date_min": "2019-05-08",
+    "date_max": "2024-05-07"
+  },
+  "overall_kpis": {
+    "total_admissions": 54966,
+    "avg_billing_usd": 25594.63,
+    "median_billing_usd": 25593.87,
+    "total_billing_usd": 1404121601.31,
+    "avg_los_days": 15.5,
+    "avg_age_years": 51.54
+  },
+  "by_condition": [
+    {
+      "condition": "Arthritis",
+      "count": 9218,
+      "pct": 16.77,
+      "avg_los": 15.5,
+      "billing_mean": 25542.9,
+      "billing_median": 25628.3,
+      "billing_std": 14262.18,
+      "billing_min": 32.63,
+      "billing_max": 52170.04,
+      "billing_total": 235173465.16
+    },
+    {
+      "condition": "Asthma",
+      "count": 9095,
+      "pct": 16.55,
+      "avg_los": 15.68,
+      "billing_mean": 25685.39,
+      "billing_median": 25684.41,
+      "billing_std": 14200.57,
+      "billing_min": 42.51,
+      "billing_max": 52181.84,
+      "billing_total": 233146239.82
+    },
+    {
+      "condition": "Cancer",
+      "count": 9140,
+      "pct": 16.63,
+      "avg_los": 15.5,
+      "billing_mean": 25205.92,
+      "billing_median": 24990.11,
+      "billing_std": 14152.95,
+      "billing_min": 9.24,
+      "billing_max": 52373.03,
+      "billing_total": 229903234.69
+    },
+    {
+      "condition": "Diabetes",
+      "count": 9216,
+      "pct": 16.77,
+      "avg_los": 15.43,
+      "billing_mean": 25714.33,
+      "billing_median": 25681.01,
+      "billing_std": 14117.1,
+      "billing_min": 31.03,
+      "billing_max": 52211.85,
+      "billing_total": 236494659.43
+    },
+    {
+      "condition": "Hypertension",
+      "count": 9151,
+      "pct": 16.65,
+      "avg_los": 15.44,
+      "billing_mean": 25559.84,
+      "billing_median": 25337.54,
+      "billing_std": 14270.5,
+      "billing_min": 68.91,
+      "billing_max": 52764.28,
+      "billing_total": 233386943.49
+    },
+    {
+      "condition": "Obesity",
+      "count": 9146,
+      "pct": 16.64,
+      "avg_los": 15.45,
+      "billing_mean": 25859.22,
+      "billing_median": 26200.51,
+      "billing_std": 14045.48,
+      "billing_min": 53.93,
+      "billing_max": 52024.73,
+      "billing_total": 236017058.71
+    }
+  ],
+  "by_insurance": [
+    {
+      "insurance_provider": "Medicare",
+      "count_non_neg": 11018,
+      "billing_mean": 25678.09,
+      "billing_median": 25683.37,
+      "billing_total": 282921171.9,
+      "billing_per_day_mean": 3428.24
+    },
+    {
+      "insurance_provider": "Blue Cross",
+      "count_non_neg": 10937,
+      "billing_mean": 25639.27,
+      "billing_median": 25636.54,
+      "billing_total": 280416694.18,
+      "billing_per_day_mean": 3350.31
+    },
+    {
+      "insurance_provider": "Aetna",
+      "count_non_neg": 10795,
+      "billing_mean": 25615.26,
+      "billing_median": 25849.06,
+      "billing_total": 276516742.22,
+      "billing_per_day_mean": 3463.52
+    },
+    {
+      "insurance_provider": "Cigna",
+      "count_non_neg": 11115,
+      "billing_mean": 25582.23,
+      "billing_median": 25570.93,
+      "billing_total": 284346461.15,
+      "billing_per_day_mean": 3406.52
+    },
+    {
+      "insurance_provider": "UnitedHealthcare",
+      "count_non_neg": 10995,
+      "billing_mean": 25458.89,
+      "billing_median": 25273.26,
+      "billing_total": 279920531.85,
+      "billing_per_day_mean": 3347.85
+    }
+  ],
+  "by_admission_type": [
+    {
+      "admission_type": "Emergency",
+      "count": 18102,
+      "pct": 32.93,
+      "billing_mean": 25551.13,
+      "avg_los": 15.58
+    },
+    {
+      "admission_type": "Urgent",
+      "count": 18391,
+      "pct": 33.46,
+      "billing_mean": 25568.44,
+      "avg_los": 15.4
+    },
+    {
+      "admission_type": "Elective",
+      "count": 18473,
+      "pct": 33.61,
+      "billing_mean": 25663.34,
+      "avg_los": 15.51
+    }
+  ],
+  "by_test_results": [
+    {
+      "test_result": "Normal",
+      "count": 18331,
+      "pct": 33.35
+    },
+    {
+      "test_result": "Inconclusive",
+      "count": 18198,
+      "pct": 33.11
+    },
+    {
+      "test_result": "Abnormal",
+      "count": 18437,
+      "pct": 33.54
+    }
+  ],
+  "by_gender": [
+    {
+      "gender": "Female",
+      "count": 27470,
+      "pct": 49.98,
+      "avg_age": 51.58,
+      "billing_mean": 25529.94
+    },
+    {
+      "gender": "Male",
+      "count": 27496,
+      "pct": 50.02,
+      "avg_age": 51.49,
+      "billing_mean": 25659.24
+    }
+  ],
+  "by_age_group": [
+    {
+      "age_group": "<18 (Anak/Remaja)",
+      "count": 116,
+      "pct": 0.21,
+      "billing_mean": 28512.86
+    },
+    {
+      "age_group": "18–34 (Dewasa Muda)",
+      "count": 13485,
+      "pct": 24.53,
+      "billing_mean": 25623.79
+    },
+    {
+      "age_group": "35–49 (Dewasa)",
+      "count": 12154,
+      "pct": 22.11,
+      "billing_mean": 25599.3
+    },
+    {
+      "age_group": "50–64 (Pra-Lansia)",
+      "count": 12288,
+      "pct": 22.36,
+      "billing_mean": 25680.74
+    },
+    {
+      "age_group": "65+ (Lansia)",
+      "count": 16923,
+      "pct": 30.79,
+      "billing_mean": 25485.47
+    }
+  ],
+  "by_blood_type": {
+    "A-": 6898,
+    "A+": 6896,
+    "B+": 6885,
+    "AB+": 6882,
+    "AB-": 6874,
+    "B-": 6872,
+    "O+": 6855,
+    "O-": 6804
+  },
+  "by_medication": {
+    "Lipitor": 11038,
+    "Ibuprofen": 11023,
+    "Aspirin": 10984,
+    "Paracetamol": 10965,
+    "Penicillin": 10956
+  },
+  "temporal": {
+    "yearly_counts": {
+      "2019": 7300,
+      "2020": 11172,
+      "2021": 10816,
+      "2022": 10915,
+      "2023": 10936,
+      "2024": 3827
+    },
+    "peak_month": "2020-08",
+    "peak_month_count": 1003,
+    "lowest_month": "2024-05",
+    "lowest_month_count": 212,
+    "num_months": 61
+  },
+  "condition_x_admission_billing_extremes": {
+    "highest_combo": "Diabetes × Elective",
+    "highest_mean_usd": 26066.73,
+    "lowest_combo": "Cancer × Emergency",
+    "lowest_mean_usd": 24909.35
+  },
+  "statistical_tests": {
+    "pearson_los_vs_billing": {
+      "n": 54860,
+      "r": -0.0048,
+      "p_value": 0.26081,
+      "significant_05": false
+    },
+    "chi_square": {
+      "condition_vs_gender": {
+        "variables": "Medical Condition vs Gender",
+        "n": 54966,
+        "chi2": 1.0721,
+        "dof": 5,
+        "p_value": 0.956545,
+        "cramers_v": 0.0044,
+        "significant_05": false
+      },
+      "condition_vs_age_group": {
+        "variables": "Medical Condition vs Age Group",
+        "n": 54966,
+        "chi2": 21.819,
+        "dof": 20,
+        "p_value": 0.35041,
+        "cramers_v": 0.01,
+        "significant_05": false
+      },
+      "condition_vs_admission_type": {
+        "variables": "Medical Condition vs Admission Type",
+        "n": 54966,
+        "chi2": 17.8903,
+        "dof": 10,
+        "p_value": 0.056842,
+        "cramers_v": 0.0128,
+        "significant_05": false
+      },
+      "condition_vs_test_results": {
+        "variables": "Medical Condition vs Test Results",
+        "n": 54966,
+        "chi2": 13.2716,
+        "dof": 10,
+        "p_value": 0.208881,
+        "cramers_v": 0.011,
+        "significant_05": false
+      }
+    },
+    "anova": {
+      "billing_by_condition": {
+        "grouping": "Medical Condition",
+        "target": "Billing Amount",
+        "f_stat": 2.2488,
+        "p_value": 0.046768,
+        "significant_05": true
+      },
+      "billing_by_insurance": {
+        "grouping": "Insurance Provider",
+        "target": "Billing Amount",
+        "f_stat": 0.3824,
+        "p_value": 0.821364,
+        "significant_05": false
+      }
+    }
+  }
+}
